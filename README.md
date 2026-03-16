@@ -62,12 +62,11 @@ npm run dev
 *   **Staking Contract:** `CB5OTHXG6G5HRSZGFAIXZNBJJHSXMFKH5DB4WKYTGWSUKO4KCKUT2ZDS`
 
 ## Live Demo & Screenshots
-*   **Live Demo Link:** `[Add Vercel/Netlify Link Here]`
+<img width="1280" height="626" alt="Screenshot 2026-03-16 at 4 50 32 PM" src="https://github.com/user-attachments/assets/1c3850d4-7627-46ae-a86a-89e1c9656939" />
 
-### Mobile Responsive UI
-![Mobile Screenshot](./assets/mobile-preview.png)
-*(Note: Replace with actual deployed screenshot link)*
+<img width="1280" height="622" alt="Screenshot 2026-03-16 at 11 43 21 PM" src="https://github.com/user-attachments/assets/2f718551-6480-4c14-9952-ca5ab5dbf193" />
 
-### CI Badge Demonstration
-![CI Overview Screenshot](./assets/ci-preview.png)
-*(Note: Replace with an actual GitHub actions pass screenshot link)*
+<img width="1280" height="641" alt="Screenshot 2026-03-16 at 11 44 07 PM" src="https://github.com/user-attachments/assets/e6c11b18-97e3-43d1-8a6a-d22f589d1055" />
+
+<img width="1280" height="618" alt="Screenshot 2026-03-16 at 11 44 39 PM" src="https://github.com/user-attachments/assets/36064f29-0711-4514-a908-cd03b310197f" />
+
