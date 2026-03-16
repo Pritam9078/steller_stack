@@ -59,8 +59,7 @@ npm run dev
 ```
 
 ## Contract Addresses (Testnet)
-*   **Token Address (SST):** `[To be deployed]`
-*   **Staking Address:** `[To be deployed]`
+*   **Staking Contract:** `CB5OTHXG6G5HRSZGFAIXZNBJJHSXMFKH5DB4WKYTGWSUKO4KCKUT2ZDS`
 
 ## Live Demo & Screenshots
 *   **Live Demo Link:** `[Add Vercel/Netlify Link Here]`
