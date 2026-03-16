@@ -3,7 +3,7 @@ import { useStore } from '../lib/store';
 import { Coins, Layers, PiggyBank, Award } from 'lucide-react';
 
 export const Dashboard: React.FC = () => {
-    const { sstBalance, totalStaked, userStaked, pendingRewards, address } = useStore();
+    const { xlmBalance, totalStaked, userStaked, pendingRewards, address } = useStore();
 
     if (!address) {
         return (
@@ -12,15 +12,15 @@ export const Dashboard: React.FC = () => {
                     <Layers size={32} className="text-slate-400" />
                 </div>
                 <h2 className="text-xl font-semibold mb-2">Connect Your Wallet</h2>
-                <p className="text-slate-400">Please connect your Freighter or xBull wallet to start staking SST tokens.</p>
+                <p className="text-slate-400">Please connect your Freighter or xBull wallet to start staking XLM.</p>
             </div>
         );
     }
 
     const stats = [
-        { label: 'Your Wallet Balance', value: `${sstBalance} SST`, icon: Coins, color: 'text-blue-400', bg: 'bg-blue-400/10' },
-        { label: 'Total Staked (TVL)', value: `${totalStaked} SST`, icon: Layers, color: 'text-indigo-400', bg: 'bg-indigo-400/10' },
-        { label: 'Your Staked Amount', value: `${userStaked} SST`, icon: PiggyBank, color: 'text-purple-400', bg: 'bg-purple-400/10' },
+        { label: 'Your Wallet Balance', value: `${xlmBalance} XLM`, icon: Coins, color: 'text-blue-400', bg: 'bg-blue-400/10' },
+        { label: 'Total Staked (TVL)', value: `${totalStaked} XLM`, icon: Layers, color: 'text-indigo-400', bg: 'bg-indigo-400/10' },
+        { label: 'Your Staked Amount', value: `${userStaked} XLM`, icon: PiggyBank, color: 'text-purple-400', bg: 'bg-purple-400/10' },
         { label: 'Pending Rewards', value: `${pendingRewards} SST`, icon: Award, color: 'text-green-400', bg: 'bg-green-400/10' },
     ];
 

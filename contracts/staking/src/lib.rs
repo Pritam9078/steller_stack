@@ -16,7 +16,7 @@ pub struct StakingContract;
 
 #[contractimpl]
 impl StakingContract {
-    pub fn initialize(env: Env, token_contract: Address, reward_rate: i128) {
+    pub fn init(env: Env, token_contract: Address, reward_rate: i128) {
         if env.storage().instance().has(&DataKey::TokenContract) {
             panic!("already initialized");
         }
@@ -65,7 +65,7 @@ impl StakingContract {
         env.storage().instance().get(&DataKey::TotalStaked).unwrap_or(0)
     }
 
-    pub fn balance_of(env: Env, user: Address) -> i128 {
+    pub fn staked_balance(env: Env, user: Address) -> i128 {
         env.storage().persistent().get(&DataKey::StakedBalance(user)).unwrap_or(0)
     }
 

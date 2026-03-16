@@ -3,7 +3,7 @@ import { StellarWalletsKit, WalletNetwork, allowAllModules } from '@creit.tech/s
 
 interface AppState {
     address: string | null;
-    sstBalance: string;
+    xlmBalance: string;
     totalStaked: string;
     userStaked: string;
     pendingRewards: string;
@@ -14,7 +14,8 @@ interface AppState {
     connect: () => Promise<void>;
     disconnect: () => void;
     setTxStatus: (status: AppState['txStatus'], hash?: string | null) => void;
-    updateBalances: (sst: string, total: string, userStaked: string, pending: string) => void;
+    fetchBalances: (publicKey: string) => Promise<void>;
+    updateBalances: (xlm: string, total: string, userStaked: string, pending: string) => void;
 }
 
 export const kit = new StellarWalletsKit({
@@ -24,7 +25,7 @@ export const kit = new StellarWalletsKit({
 
 export const useStore = create<AppState>((set) => ({
     address: null,
-    sstBalance: "0",
+    xlmBalance: "0",
     totalStaked: "0",
     userStaked: "0",
     pendingRewards: "0",
@@ -38,9 +39,11 @@ export const useStore = create<AppState>((set) => ({
             await kit.openModal({
                 onWalletSelected: async (option) => {
                     kit.setWallet(option.id);
-                    // @ts-ignore
-                    const publicKey = await kit.getPublicKey();
+                    const { address: publicKey } = await kit.getAddress();
                     set({ address: publicKey, isConnecting: false });
+
+                    // Fetch real balance after connect
+                    useStore.getState().fetchBalances(publicKey);
                 }
             });
         } catch (error) {
@@ -49,15 +52,30 @@ export const useStore = create<AppState>((set) => ({
         }
     },
 
+    fetchBalances: async (publicKey: string) => {
+        try {
+            const res = await fetch(`https://horizon-testnet.stellar.org/accounts/${publicKey}`);
+            if (res.ok) {
+                const data = await res.json();
+                const nativeBalance = data.balances?.find((b: { asset_type: string; balance: string }) => b.asset_type === 'native');
+                if (nativeBalance) {
+                    set({ xlmBalance: nativeBalance.balance });
+                }
+            }
+        } catch (error) {
+            console.error("Failed to fetch balance:", error);
+        }
+    },
+
     disconnect: () => {
-        set({ address: null, sstBalance: "0", userStaked: "0", pendingRewards: "0" });
+        set({ address: null, xlmBalance: "0", userStaked: "0", pendingRewards: "0" });
     },
 
     setTxStatus: (status, hash) => {
         set({ txStatus: status, txHash: hash || null });
     },
 
-    updateBalances: (sstBalance, totalStaked, userStaked, pendingRewards) => {
-        set({ sstBalance, totalStaked, userStaked, pendingRewards });
+    updateBalances: (xlmBalance, totalStaked, userStaked, pendingRewards) => {
+        set({ xlmBalance, totalStaked, userStaked, pendingRewards });
     }
 }));
